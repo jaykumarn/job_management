@@ -4,7 +4,7 @@ from django.http import Http404, HttpResponseRedirect
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.utils.decorators import method_decorator
-from django.views.generic import ListView, DetailView, CreateView
+from django.views.generic import ListView, DetailView, CreateView, TemplateView
 
 from jobsapp.forms import ApplyJobForm
 from jobsapp.models import Job, Applicant
@@ -100,3 +100,42 @@ class ApplyJobView(CreateView):
         form.instance.user = self.request.user
         form.save()
         return super().form_valid(form)
+
+
+class AboutView(TemplateView):
+    template_name = 'jobs/about.html'
+
+
+class ContactView(TemplateView):
+    template_name = 'jobs/contact.html'
+
+    def post(self, request, *args, **kwargs):
+        name    = request.POST.get('contact_name', '').strip()
+        email   = request.POST.get('contact_email', '').strip()
+        subject = request.POST.get('contact_subject', '').strip()
+        message = request.POST.get('contact_message', '').strip()
+
+        errors = {}
+        if not name:
+            errors['name_error'] = 'Full name is required.'
+        if not email:
+            errors['email_error'] = 'Email address is required.'
+        if not subject:
+            errors['subject_error'] = 'Subject is required.'
+        if not message:
+            errors['message_error'] = 'Message is required.'
+
+        if errors:
+            context = {
+                **errors,
+                'form_data': {
+                    'contact_name':    name,
+                    'contact_email':   email,
+                    'contact_subject': subject,
+                    'contact_message': message,
+                },
+            }
+            return self.render_to_response(context)
+
+        # All fields valid — show success banner (extend here to send real email)
+        return self.render_to_response({'contact_success': True})

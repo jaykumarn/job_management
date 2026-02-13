@@ -7,6 +7,8 @@ app_name = "jobs"
 urlpatterns = [
     path('', HomeView.as_view(), name='home'),
     path('search', SearchView.as_view(), name='searh'),
+    path('about', AboutView.as_view(), name='about'),
+    path('contact', ContactView.as_view(), name='contact'),
     path('employer/dashboard', include([
         path('', DashboardView.as_view(), name='employer-dashboard'),
         path('all-applicants', ApplicantsListView.as_view(), name='employer-all-applicants'),

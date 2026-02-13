@@ -63,13 +63,6 @@ class JobCreateView(CreateView):
         form.instance.user = self.request.user
         return super(JobCreateView, self).form_valid(form)
 
-    def post(self, request, *args, **kwargs):
-        form = self.get_form()
-        if form.is_valid():
-            return self.form_valid(form)
-        else:
-            return self.form_invalid(form)
-
 
 class ApplicantsListView(ListView):
     model = Applicant

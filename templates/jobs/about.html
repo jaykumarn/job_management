@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+
+<section class="job-form-section job-form-section--compressed">
+    <div class="container">
+        <h2 class="heading">About <span class="accent">Us</span></h2>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+
+        <div class="row mt-5 mb-5 align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <img src="{% static 'img/meeting.jpg' %}" alt="Our team" class="img-fluid rounded shadow-sm">
+            </div>
+            <div class="col-lg-6">
+                <h3 class="heading">Who We <span class="accent">Are</span></h3>
+                <p class="text-muted">
+                    We are a dedicated job portal connecting talented professionals with the companies that need them most.
+                    Our platform is built on the belief that the right job match benefits everyone — the employee who
+                    finds meaningful work, and the employer who finds the perfect candidate.
+                </p>
+                <p class="text-muted">
+                    Founded with a passion for simplifying the hiring process, we bring together thousands of job seekers
+                    and hundreds of companies under one roof, making the search efficient, transparent, and human.
+                </p>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="row mt-5 mb-5 text-center">
+            <div class="col-md-4 mb-4">
+                <div class="p-4 border rounded h-100">
+                    <i class="fa fa-bullseye fa-3x mb-3" style="color:#f74c60;"></i>
+                    <h5 class="font-weight-bold">Our Mission</h5>
+                    <p class="text-muted">
+                        To make quality employment accessible to everyone by building transparent, fast, and fair
+                        connections between job seekers and employers worldwide.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="p-4 border rounded h-100">
+                    <i class="fa fa-eye fa-3x mb-3" style="color:#f74c60;"></i>
+                    <h5 class="font-weight-bold">Our Vision</h5>
+                    <p class="text-muted">
+                        A world where every person finds work that fulfils them and every business finds the talent
+                        it deserves — without barriers or bias.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="p-4 border rounded h-100">
+                    <i class="fa fa-heart fa-3x mb-3" style="color:#f74c60;"></i>
+                    <h5 class="font-weight-bold">Our Values</h5>
+                    <p class="text-muted">
+                        Integrity, innovation, and inclusivity guide everything we do. We believe in building lasting
+                        relationships — not just placements.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="row mt-5 mb-5 text-center">
+            <div class="col-md-4 mb-4">
+                <div class="p-4">
+                    <h2 class="font-weight-bold" style="color:#f74c60;">10,000+</h2>
+                    <p class="text-muted font-weight-bold">Jobs Listed</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="p-4">
+                    <h2 class="font-weight-bold" style="color:#f74c60;">5,000+</h2>
+                    <p class="text-muted font-weight-bold">Successful Placements</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="p-4">
+                    <h2 class="font-weight-bold" style="color:#f74c60;">500+</h2>
+                    <p class="text-muted font-weight-bold">Partner Companies</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2 mb-5 text-center">
+            <div class="col-12">
+                <a href="{% url 'jobs:jobs' %}" class="btn btn-primary btn-lg mr-3">Browse Jobs</a>
+                <a href="{% url 'jobs:contact' %}" class="btn btn-outline-secondary btn-lg">Contact Us</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
